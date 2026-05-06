@@ -1,0 +1,318 @@
+```html id="7h2kpl"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Startup AI RAG Chatbot</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#111827);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.chat-container{
+    width:430px;
+    height:680px;
+    background:#1e293b;
+    border-radius:20px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+
+.header{
+    background:#2563eb;
+    padding:18px;
+    text-align:center;
+}
+
+.header h1{
+    font-size:24px;
+}
+
+.header p{
+    margin-top:5px;
+    font-size:13px;
+}
+
+.chat-box{
+    flex:1;
+    overflow-y:auto;
+    padding:15px;
+}
+
+.message{
+    margin-bottom:15px;
+    padding:14px;
+    border-radius:14px;
+    max-width:85%;
+    line-height:1.6;
+    animation:fade 0.3s ease;
+}
+
+.user{
+    background:#3b82f6;
+    margin-left:auto;
+}
+
+.bot{
+    background:#334155;
+}
+
+.input-area{
+    display:flex;
+    padding:12px;
+    background:#0f172a;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:15px;
+}
+
+button{
+    margin-left:10px;
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="header">
+        <h1>Startup AI Assistant</h1>
+        <p>Mini RAG + LLM Style Chatbot</p>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+
+        <div class="message bot">
+            Hello 👋 <br><br>
+            I know everything about Company A startup.<br><br>
+
+            Try asking:
+            <br>• Who is the founder?
+            <br>• What services do you provide?
+            <br>• Tell me about the company
+            <br>• How many employees?
+            <br>• What is your mission?
+            <br>• Future plans?
+        </div>
+
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Ask anything...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+</div>
+
+<script>
+
+// ======================================
+// COMPANY KNOWLEDGE BASE (RAG DATA)
+// ======================================
+
+const companyData = {
+    name: "Company A",
+    founder: "Arun Kumar",
+    founded: "2022",
+    employees: "45",
+    revenue: "₹2 Crore yearly",
+    services: [
+        "AI Chatbot Development",
+        "Web Development",
+        "Cyber Security",
+        "Cloud Solutions",
+        "Mobile App Development"
+    ],
+    location: "Bangalore, India",
+    clients: "50+ startup clients",
+    mission: "Helping startups grow faster using AI technology.",
+    vision: "To become India's leading AI startup solutions company.",
+    technologies: [
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Python",
+        "Cloud Computing",
+        "Cyber Security"
+    ],
+    futurePlans: [
+        "Launch AI SaaS platform",
+        "Expand globally",
+        "Hire 100+ employees",
+        "Develop smart automation tools"
+    ]
+};
+
+// ======================================
+// SIMPLE LLM STYLE RESPONSE ENGINE
+// ======================================
+
+function generateResponse(question){
+
+    let q = question.toLowerCase();
+
+    // Founder
+    if(q.includes("founder") || q.includes("owner") || q.includes("ceo")){
+        return `${companyData.name} was founded by ${companyData.founder} in ${companyData.founded}.`;
+    }
+
+    // Services
+    else if(q.includes("service") || q.includes("provide") || q.includes("product")){
+        return `${companyData.name} provides services like ${companyData.services.join(", ")}.`;
+    }
+
+    // Employees
+    else if(q.includes("employee") || q.includes("team") || q.includes("staff")){
+        return `${companyData.name} currently has around ${companyData.employees} employees working in different departments.`;
+    }
+
+    // Revenue
+    else if(q.includes("revenue") || q.includes("income") || q.includes("profit")){
+        return `${companyData.name} generates approximately ${companyData.revenue}.`;
+    }
+
+    // Location
+    else if(q.includes("location") || q.includes("where")){
+        return `${companyData.name} is located in ${companyData.location}.`;
+    }
+
+    // Mission
+    else if(q.includes("mission") || q.includes("goal")){
+        return companyData.mission;
+    }
+
+    // Vision
+    else if(q.includes("vision") || q.includes("future vision")){
+        return companyData.vision;
+    }
+
+    // Technology
+    else if(q.includes("technology") || q.includes("tech stack")){
+        return `The company works with technologies like ${companyData.technologies.join(", ")}.`;
+    }
+
+    // Future Plans
+    else if(q.includes("future") || q.includes("plan") || q.includes("growth")){
+        return `Future plans include: ${companyData.futurePlans.join(", ")}.`;
+    }
+
+    // Clients
+    else if(q.includes("client") || q.includes("customer")){
+        return `${companyData.name} has successfully worked with ${companyData.clients}.`;
+    }
+
+    // About Company
+    else if(q.includes("company") || q.includes("about")){
+        return `${companyData.name} is a fast-growing startup founded in ${companyData.founded}. The company specializes in AI solutions, software development, and cyber security services for startups and businesses.`;
+    }
+
+    // Greeting
+    else if(q.includes("hello") || q.includes("hi") || q.includes("hey")){
+        return `Hello 👋 How can I help you regarding ${companyData.name}?`;
+    }
+
+    // Thanks
+    else if(q.includes("thank")){
+        return `You're welcome 😊`;
+    }
+
+    // Default Smart Reply
+    else{
+        return `I understand your question about "${question}". Based on Company A information, we mainly focus on AI solutions, startup growth, software development, and cyber security services. Try asking more specific questions about services, founder, revenue, employees, mission, or technologies.`;
+    }
+}
+
+// ======================================
+// CHAT FUNCTION
+// ======================================
+
+function sendMessage(){
+
+    const input = document.getElementById("userInput");
+    const chatBox = document.getElementById("chatBox");
+
+    let userText = input.value.trim();
+
+    if(userText === ""){
+        return;
+    }
+
+    // USER MESSAGE
+    chatBox.innerHTML += `
+        <div class="message user">${userText}</div>
+    `;
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // BOT TYPING EFFECT
+    setTimeout(() => {
+
+        let botReply = generateResponse(userText);
+
+        chatBox.innerHTML += `
+            <div class="message bot">${botReply}</div>
+        `;
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+    }, 500);
+
+    input.value = "";
+}
+
+// ENTER KEY SUPPORT
+document.getElementById("userInput").addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+        sendMessage();
+    }
+});
+
+</script>
+
+</body>
+</html>
+```
